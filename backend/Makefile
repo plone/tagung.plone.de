@@ -27,12 +27,14 @@ ifeq (, $(shell which $(PYTHON) ))
 endif
 
 # version ok?
-PYTHON_VERSION_MIN=3.10
+PYTHON_VERSION_MIN=3.12
 PYTHON_VERSION_OK=$(shell $(PYTHON) -c "import sys; print((int(sys.version_info[0]), int(sys.version_info[1])) >= tuple(map(int, '$(PYTHON_VERSION_MIN)'.split('.'))))")
 ifeq ($(PYTHON_VERSION_OK),0)
-  $(error "Need python $(PYTHON_VERSION) >= $(PYTHON_VERSION_MIN)")
+  $(error "Need Python >= $(PYTHON_VERSION_MIN)")
 endif
 
+MXDEV_FLAGS ?=
+DEV_TOOLS = pipx mxdev tox pre-commit
 PLONE_SITE_ID=Plone
 BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PLONE_VERSION=$(shell cat $(BACKEND_FOLDER)/version.txt)
@@ -54,7 +56,7 @@ help: ## This help message
 $(BIN_FOLDER)/pip $(BIN_FOLDER)/tox $(BIN_FOLDER)/pipx $(BIN_FOLDER)/uv $(BIN_FOLDER)/mxdev:
 	@echo "$(GREEN)==> Setup Virtual Env$(RESET)"
 	$(PYTHON) -m venv $(VENV_FOLDER)
-	$(BIN_FOLDER)/pip install -U "pip" "uv" "wheel" "pipx" "mxdev" "tox" "pre-commit"
+	$(BIN_FOLDER)/pip install -U pip uv wheel $(DEV_TOOLS)
 	if [ -d $(GIT_FOLDER) ]; then $(BIN_FOLDER)/pre-commit install; else echo "$(RED) Not installing pre-commit$(RESET)";fi
 
 instance/etc/zope.ini: $(BIN_FOLDER)/pip  ## Create instance configuration
@@ -67,8 +69,9 @@ config: instance/etc/zope.ini
 .PHONY: build-dev
 build-dev: config ## Install Plone packages
 	@echo "$(GREEN)==> Setup Build$(RESET)"
-	$(BIN_FOLDER)/mxdev -c mx.ini
-	$(BIN_FOLDER)/uv pip install -r requirements-mxdev.txt
+	$(BIN_FOLDER)/mxdev $(MXDEV_FLAGS) -c mx.ini
+	# Resolve the development tools against Plone's packaging constraints too.
+	$(BIN_FOLDER)/uv pip install -r requirements-mxdev.txt $(DEV_TOOLS)
 
 .PHONY: install
 install: build-dev ## Install Plone

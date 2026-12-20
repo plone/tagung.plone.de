@@ -17,7 +17,7 @@ STACK_NAME=tagung-plone-de
 VOLTO_VERSION = $(shell cat frontend/mrs.developer.json | python -c "import sys, json; print(json.load(sys.stdin)['core']['tag'])")
 PLONE_VERSION=$(shell cat backend/version.txt)
 
-PRE_COMMIT=pipx run --spec 'pre-commit==3.7.1' pre-commit
+PRE_COMMIT=$(CURRENT_DIR)/backend/.venv/bin/pre-commit
 
 # We like colors
 # From: https://coderwall.com/p/izxssa/colored-makefile-for-golang-projects
@@ -87,15 +87,13 @@ backend-test:  ## Test backend codebase
 .PHONY: install
 install:  ## Install
 	@echo "Install Backend & Frontend"
-	if [ -d $(GIT_FOLDER) ]; then $(PRE_COMMIT) install; else echo "$(RED) Not installing pre-commit$(RESET)";fi
 	$(MAKE) backend-install
+	if [ -d $(GIT_FOLDER) ]; then $(PRE_COMMIT) install; else echo "$(RED) Not installing pre-commit$(RESET)";fi
 	$(MAKE) frontend-install
 
 .PHONY: start
-start:  ## Start
-	@echo "Starting application"
-	$(MAKE) backend-start
-	$(MAKE) frontend-start
+start:  ## Start the backend and frontend together
+	$(MAKE) -j2 backend-start frontend-start
 
 .PHONY: clean
 clean:  ## Clean installation

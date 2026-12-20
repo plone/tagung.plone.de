@@ -13,7 +13,7 @@ Plone Projekt für die deutschsprachige Plone Tagung
 
 Ensure you have the following installed:
 
-- Python 3.11 🐍
+- Python 3.12 or 3.13 🐍
 - Node 22 🟩
 - pnpm 🧶
 - Docker 🐳
@@ -33,27 +33,19 @@ cd tagung-plone-de
 make install
 ```
 
+If `dist.plone.org` is unavailable and this release is already cached in `backend/.mxdev_cache/`, use `make install MXDEV_FLAGS=--offline`. This only skips mxdev's network requests, not package downloads.
+
 ### Fire Up the Servers 🔥
 
-1. Create a new Plone site on your first run:
+`make install` creates the Plone site on first run. For an existing site, back up `data/` before upgrading, then run the Plone upgrade at [http://localhost:8080/Plone/@@plone-upgrade](http://localhost:8080/Plone/@@plone-upgrade) after starting the backend.
+
+Start both servers:
 
 ```shell
-make backend-create-site
+make start
 ```
 
-2. Start the Backend at [http://localhost:8080/](http://localhost:8080/):
-
-```shell
-make backend-start
-```
-
-3. In a new terminal, start the Frontend at [http://localhost:3000/](http://localhost:3000/):
-
-```shell
-make frontend-start
-```
-
-Voila! Your Plone site should be live and kicking! 🎉
+Open [Volto](http://localhost:3000/) or the [Plone backend](http://localhost:8080/Plone). To run them in separate terminals, use `make backend-start` and `make frontend-start`.
 
 ### Local Stack Deployment 📦
 

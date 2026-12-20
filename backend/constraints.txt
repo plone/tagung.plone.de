@@ -1,5 +1,5 @@
--c https://dist.plone.org/release/6.1.1/constraints.txt
+-c https://dist.plone.org/release/6.1.7/constraints.txt
 collective.exportimport==1.13
 authomatic==1.3.0
-pas-plugins-authomatic==2.0.0b3
+pas-plugins-authomatic==3.1.0
 collective.mastodon==1.0.0a2

@@ -2,7 +2,8 @@
 # https://github.com/plone/meta/tree/main/config/default
 # See the inline comments on how to expand/tweak this configuration file
 [build-system]
-requires = ["setuptools>=75.8.2"]
+# The tagung namespace still uses pkg_resources, removed in setuptools 82.
+requires = ["setuptools>=75.8.2,<82"]
 
 [tool.towncrier]
 directory = "news/"

@@ -1,5 +1,8 @@
 !.vscode
 node_modules
+.pnpm-store/
+/backend/.venv/
+/backend/.mxdev_cache/
 /core
 /public
 *.mo
