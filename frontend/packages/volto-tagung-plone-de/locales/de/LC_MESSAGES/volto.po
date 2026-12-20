@@ -11,4 +11,8 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "Privacy Notice Change"
+#: @kitconcept/volto-dsgvo-banner/components/Banner/Banner
+msgid "Privacy Notice Change"
+msgstr "Datenschutzhinweis"
 
